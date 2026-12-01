@@ -183,3 +183,19 @@ body.low-motion{scroll-behavior:auto}
   .rail{flex-direction:row;flex-wrap:wrap}
   h1{font-size:32px} h2{font-size:24px}
 }
+
+/* winner pass — walk gallery, counted results, judge path (presentation only) */
+.walk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plate{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.plate img{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.plate figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.plate figcaption strong{color:var(--text)}
+.disclosure{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px;max-width:72em}
+.result-num{font-family:var(--mono);font-size:16px;color:var(--go);margin:0 0 10px}
+.mono-inline{font-family:var(--mono);font-size:13px}
+.judge-steps{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:12px;max-width:62em}
+.judge-steps li{font-size:16px;color:var(--muted)}
+.judge-steps li strong{color:var(--text)}
+@media (max-width:900px){
+  .walk-grid{grid-template-columns:1fr}
+}

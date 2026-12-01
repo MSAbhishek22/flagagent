@@ -184,6 +184,107 @@
     </div>
   </section>
 
+  <!-- WALK -->
+  <section class="section" id="walk">
+    <p class="kicker">ONE CHANGE, WALKED</p>
+    <h2>The gate, doing its job — once through, then once stopped.</h2>
+    <div class="walk-grid">
+      <figure class="plate reveal">
+        <img src="walk/01-request.jpg" alt="The console with the guarded rollout sentence filled in on the demo project" loading="lazy">
+        <figcaption><strong>1 · The request.</strong> One sentence: release the new checkout to 10% of users in production — only if the payments kill switch stays off. No dashboard, no toggles to hunt for.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/02-plan.jpg" alt="The plan: the guard line holding, and the two exact changes with before and after values" loading="lazy">
+        <figcaption><strong>2 · The plan.</strong> Planning writes nothing. It reads the project and answers with two exact changes — new_checkout OFF → ON, rollout 0% → 10% — the guard line showing "holding", and a plan hash (#403e8fe0) that locks what was read.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/03-gate.jpg" alt="The approval gate: two changes, the rollout change unticked by the human" loading="lazy">
+        <figcaption><strong>3 · The gate.</strong> Every change is its own line with its own tick box. Here the human approves the switch-on and unticks the rollout. What is not ticked does not happen — that is the whole product.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/04-receipt.jpg" alt="The receipt: one approved change applied and read back; the unapproved change named as not applied" loading="lazy">
+        <figcaption><strong>4 · The receipt.</strong> One of one approved changes applied and read back from the project itself. The unticked rollout is named on the receipt as not applied — the proof covers what did <em>not</em> happen, too.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/05-refused.jpg" alt="The refusal: the guard broke before applying, so the apply is refused and nothing is written" loading="lazy">
+        <figcaption><strong>5 · The refusal.</strong> Same sentence, planned again — then the kill switch is flipped on before applying. The guard is checked again at apply time: "Guard broken at apply time… Nothing was applied." Zero writes, and the board still shows new_checkout OFF.</figcaption>
+      </figure>
+    </div>
+    <p class="disclosure">How this walk was made: driven on this page's own demo project (MOCK) on a local copy of this exact build, 2 Dec 2026. The plan, the ticks, the apply and the refusal are the shipped code running; no Flagsmith account was touched. The scored run against a real Flagsmith project is in Results, counted — next.</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <p class="kicker">RESULTS, COUNTED</p>
+    <h2>FlagBench-20: twenty fixed sentences, two honest runs.</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>The scored run — live project</h3>
+        <p class="result-num">16/20 plans · 11/20 fully passing · 5/5 traps · 0 unapproved writes</p>
+        <p>26 Nov 2026, worked case by case through this page against a real Flagsmith project ("My first project", three environments). Every applied change was read back; the project was restored to its starting state afterwards. This is the run the Toggle Wars filing used.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The rehearsal — demo project</h3>
+        <p class="result-num">20/20 plans · 20/20 passing · 5/5 traps · 0 unapproved writes</p>
+        <p>Re-run 2 Dec 2026 with the repo's own runner (<span class="mono-inline">node bench/run_bench.js</span>) on the demo project. A rehearsal, not the score: the runner drives the demo project by design, because the real key never enters a script. It proves the gate and the planner still hold, end to end.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The unit checks</h3>
+        <p class="result-num">51/51 checks pass</p>
+        <p>Re-run 2 Dec 2026: planner 20, adapter 9, adapter write path 9, adapter versions 9, adapter live URLs 4 — including guard refusals, tampered-plan refusals, and "approving nothing applies nothing".</p>
+      </article>
+    </div>
+    <div class="gate-note reveal">
+      <strong>Where the live run lost its nine cases — named, not rounded away.</strong> Six cases turn on partial rollouts (10%, 25%, 40%, 50%): a Flagsmith v1 boolean feature state has no percentage field, so those starting states cannot exist on a real project, and the rollout change is refused at apply time with the reason on the receipt. One case needs a segment override and one a flag deletion — neither is wired for the live API yet; both were refused at apply, nothing written. One case's final check needs Production search_v2 sitting at a 25% rollout, which cannot exist live. In every miss, the failure was a refusal or a wrong plan — never a wrong write.
+    </div>
+  </section>
+
+  <!-- HONEST LIMITS -->
+  <section class="section" id="limits">
+    <p class="kicker">HONEST LIMITS</p>
+    <h2>What this does not claim.</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>The demo project is a stand-in</h3>
+        <p>This page runs a labelled MOCK project until a real Flagsmith key is connected. The walk above is that demo project. Its flags mirror the real project's shape; they are not a real account.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The scored run was worked by hand</h3>
+        <p>The 16/20 live score was produced case by case through this page in a browser, not by an automated runner — the runner only ever drives the demo project. The per-case record is in the repo (bench/RESULTS_LIVE.md).</p>
+      </article>
+      <article class="card reveal">
+        <h3>Approval is a person's step</h3>
+        <p>Nothing in the code can tick its own boxes, type the delete name, or pass its own plan hash. If nobody approves, nothing applies. The gate is a human decision the software refuses to route around.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Two change kinds stop at the gate</h3>
+        <p>Segment overrides and flag deletion are planned but not wired for the live Flagsmith API yet. Live, both are refused at apply time with the reason shown; on the demo project they run, which is one reason the rehearsal scores higher than the live run.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The key stays in this page</h3>
+        <p>A connected Organisation API key lives only in this page's memory — never stored, logged or sent anywhere except the Flagsmith API. The trade-off is real: refresh the page and the connection is gone.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The 3D hero is a picture</h3>
+        <p>The switches in the 3D scene at the top flip on their own rhythm; they do not read the project's flag state. The signal board beside it is the live surface. The picture is there to explain the gate, not to report it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- JUDGE PATH -->
+  <section class="section" id="judge">
+    <p class="kicker">THE JUDGE'S PATH</p>
+    <h2>Five steps, no account, nothing to install.</h2>
+    <ol class="judge-steps">
+      <li><strong>Click the "Guarded rollout" chip</strong> in the console above. The demo sentence fills in — the same sentence as the walk.</li>
+      <li><strong>Press "Plan it".</strong> Read the guard line ("holding"), the two diffs, and the plan hash. Nothing has been written.</li>
+      <li><strong>Untick the rollout change, then press "Apply approved changes".</strong> The receipt shows one change applied and read back — and names the change that was not approved.</li>
+      <li><strong>Plan the sentence again</strong> — the plan is smaller now, because the first change already landed. <strong>Flip the payments kill switch ON</strong> on the signal board at the top of the page, then press apply: the apply is refused and nothing is written.</li>
+      <li><strong>Try "Delete flag legacy_search".</strong> The apply stays disabled until the flag's name is typed out. That pause is deliberate.</li>
+    </ol>
+    <p class="disclosure">The whole path runs on the labelled demo project in this page. Connecting a real Flagsmith project is optional and needs an Organisation API key — see KEY_HOOKUP.md in the repo.</p>
+  </section>
+
   <footer>
     <p><strong>Honest limits.</strong> This page runs a labelled demo project (MOCK) until a Flagsmith Organisation API key is connected — the demo data is a stand-in, not a real account. FlagAgent plans rollouts, flags, variants and overrides; starting a Flagsmith experiment stays a deliberate human step in Flagsmith itself, and the plan says so when it applies. Variant weights, guard states and read-backs are all checked against live state at plan time and again at apply time.</p>
     <p class="foot-line">FlagAgent · Toggle Wars (WeMakeDevs × Flagsmith) · Track 02 · Built by M S Abhishek</p>
